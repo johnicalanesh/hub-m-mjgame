@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>麻将胡了 · 资料索引与产品说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eef5f9;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1b2a33;
+      line-height: 1.6;
+      padding: 20px 16px 40px;
+      min-height: 100vh;
+    }
+
+    .wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* 蓝绿色点缀卡片基调 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin: 28px 0;
+    }
+
+    @media (min-width: 600px) {
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 22px 20px;
+      box-shadow: 0 6px 18px rgba(10, 45, 60, 0.06);
+      border-left: 5px solid #1b9e9e;
+      transition: box-shadow 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 10px 26px rgba(0, 90, 100, 0.08);
+    }
+
+    .accent-badge {
+      display: inline-block;
+      background: #d4f0f0;
+      color: #0d5c5c;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      padding: 2px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0a3a42;
+      margin: 0 0 6px 0;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: #124e56;
+      margin: 0 0 12px 0;
+      border-bottom: 2px solid #c2e0e0;
+      padding-bottom: 6px;
+    }
+
+    .subhead {
+      color: #3d6b73;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      font-weight: 400;
+    }
+
+    p {
+      margin: 0 0 16px 0;
+      font-size: 1rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: #117a7a;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid #b5dcdc;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    a:hover {
+      color: #0b5f5f;
+      border-bottom-color: #0b5f5f;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #1d7a7a 0%, #0f5959 100%);
+      border-radius: 32px;
+      padding: 32px 28px;
+      color: #f1fcfc;
+      margin-bottom: 34px;
+    }
+
+    .hero h1 {
+      color: white;
+      margin-top: 0;
+      margin-bottom: 6px;
+    }
+
+    .hero .subhead {
+      color: #d0f0f0;
+      font-size: 1rem;
+    }
+
+    .faq-item {
+      margin: 16px 0;
+    }
+
+    .faq-q {
+      font-weight: 600;
+      color: #155a63;
+      margin-bottom: 4px;
+    }
+
+    .faq-a {
+      color: #2f4e57;
+      padding-left: 0;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #b2d8d8, transparent);
+      margin: 28px 0 16px;
+    }
+
+    .note-box {
+      background: #dbecee;
+      border-radius: 18px;
+      padding: 18px 20px;
+      font-size: 0.95rem;
+      color: #1d4f57;
+      border: 1px solid #b8dbdb;
+      margin: 24px 0;
+    }
+
+    .footer-note {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #55777a;
+      border-top: 1px solid #cddede;
+      padding-top: 24px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      padding: 6px 0 6px 28px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%231b9e9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>') left center no-repeat;
+      background-size: 18px;
+      margin-bottom: 2px;
+    }
+
+    .flex-tip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0 4px;
+    }
+
+    .tip-tag {
+      background: #e5f3f3;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #155f5f;
+      border: 1px solid #bee0e0;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px 12px 30px;
+      }
+      .hero {
+        padding: 24px 20px;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <!-- hero 区域：信息索引与产品摘要 -->
+  <div class="hero">
+    <h1>麻将胡了 · 资料索引</h1>
+    <div class="subhead">基于规则体系的游戏化信息整理 · 产品说明摘要</div>
+    <p style="margin-top:12px; font-size:1rem; opacity:0.92;">
+      「麻将胡了」是一组围绕经典麻将规则与逻辑衍生出的信息型娱乐产品。本文档从索引和功能整理的角度，提供其机制亮点、适用场景及使用建议，帮助新用户快速建立认知框架。
+    </p>
+  </div>
+
+  <!-- 卡片网格：亮点与特征 -->
+  <div class="card-grid">
+    <div class="card">
+      <div class="accent-badge">机制特征</div>
+      <h2>牌形与和牌逻辑</h2>
+      <ul>
+        <li>基于标准麻将番种体系，聚合常见和牌型</li>
+        <li>包含平胡、对对胡、混一色、清一色、七对等基础规则</li>
+        <li>引入节奏变量：听牌速度与摸切序列可调整</li>
+        <li>数据标签：番值、牌效率、进张数实时计算</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="accent-badge">体验方向</div>
+      <h2>索引 & 快速参考</h2>
+      <ul>
+        <li>可作为麻将规则速查与组合举例</li>
+        <li>辅助新手理解不同和牌型的构成差异</li>
+        <li>支持自定义牌墙与概率推演（非博弈）</li>
+        <li>面向爱好者、规则研究者、产品设计参考</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 使用建议与场景 -->
+  <h2 style="margin-top: 20px;">适用建议</h2>
+  <div class="card-grid" style="margin-top: 8px;">
+    <div class="card" style="border-left-color: #2b8a8a;">
+      <div class="accent-badge">场景一</div>
+      <p><strong>规则查阅</strong> — 如需快速检索某种和牌型的番值排序或牌型示意图，<a href="https://m-mjgame.com">麻将胡了</a> 提供了经过整理的牌型档案与逻辑对照表，适合当作轻量参考。</p>
+    </div>
+    <div class="card" style="border-left-color: #2b8a8a;">
+      <div class="accent-badge">场景二</div>
+      <p><strong>教学辅助</strong> — 讲解混一色与清一色的进张差异时，可通过牌例索引展示不同听牌形态，降低抽象规则的记忆负担。</p>
+    </div>
+  </div>
+
+  <!-- 可信但克制的访问说明 + 自然嵌入链接 -->
+  <div class="note-box">
+    <p style="margin-bottom:8px;"><strong>▎资料说明</strong> · 本页面向对麻将规则及信息索引感兴趣的用户提供产品说明。<a href="https://m-mjgame.com" style="border-bottom:1px solid;">麻将胡了</a> 作为信息载体，不含任何金钱或博弈属性，仅以牌例整理、规则陈列、概率示意为主要内容。所有数据均基于公开麻将规则与数学排列，不涉及实际输赢或诱导行为。</p>
+    <p style="margin-bottom:0; font-size:0.9rem;">使用前建议先阅读平台索引分类，注意区分规则版本（如国标、日本麻将、地方变体）。</p>
+  </div>
+
+  <!-- FAQ 摘要 -->
+  <h2 style="margin: 28px 0 8px;">常见问题摘要</h2>
+  <div class="faq-item">
+    <div class="faq-q">Q：牌型索引涵盖哪些番种？</div>
+    <div class="faq-a">A：包含国标麻将 81 个番种中的大部分常用番种（如平和、箭刻、花龙、三色三步高），同时补充了部分地方役种示例，以扩展理解。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Q：是否提供听牌练习或牌谱分析？</div>
+    <div class="faq-a">A：是的，部分模块支持静态牌面分析与和牌组合展示，但并非实时对局工具，不包含随机发牌或竞技排名。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Q：移动端查看是否方便？</div>
+    <div class="faq-a">A：页面采用响应式卡片布局，在手机、平板和桌面浏览器上均可顺畅浏览牌例表格与规则条目。</div>
+  </div>
+
+  <!-- 补充技巧标签 -->
+  <div class="flex-tip">
+    <span class="tip-tag">📐 牌效率示例</span>
+    <span class="tip-tag">🧩 进张计算</span>
+    <span class="tip-tag">📋 番种对照</span>
+    <span class="tip-tag">🔹 听牌形态</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 结尾说明，不含夸大表述 -->
+  <div class="footer-note">
+    <span>基于规则与数学的资料索引 · 仅供学习参考</span><br>
+    <span style="opacity:0.7;">当前产品方向：产品说明式 · 无博弈/无金钱/无诱导</span>
+  </div>
+</div>
+</body>
+</html>
